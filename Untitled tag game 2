@@ -1,0 +1,250 @@
+--// Tag Game GUI - Open/Close + More Cheats
+
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+local humanoid = character:WaitForChild("Humanoid")
+local runService = game:GetService("RunService")
+local workspace = game:GetService("Workspace")
+local userInputService = game:GetService("UserInputService")
+
+-- Main Screen GUI
+local gui = Instance.new("ScreenGui", player.PlayerGui)
+gui.Name = "TagGameProGUI"
+
+-- Main Frame
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 250, 0, 400)
+frame.Position = UDim2.new(0.1, 0, 0.2, 0)
+frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+
+-- Title
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Position = UDim2.new(0, 0, 0, 0)
+title.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+title.Text = "Tag Game Cheats"
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+
+-- Pages
+local page1 = Instance.new("Frame", frame)
+page1.Size = UDim2.new(1, 0, 1, -80)
+page1.Position = UDim2.new(0, 0, 0, 40)
+page1.BackgroundTransparency = 1
+
+local page2 = Instance.new("Frame", frame)
+page2.Size = page1.Size
+page2.Position = page1.Position
+page2.BackgroundTransparency = 1
+page2.Visible = false
+
+-- Page Button
+local pageButton = Instance.new("TextButton", frame)
+pageButton.Size = UDim2.new(0, 80, 0, 30)
+pageButton.Position = UDim2.new(0, 10, 1, -35)
+pageButton.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+pageButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+pageButton.Text = "Page 2"
+pageButton.Font = Enum.Font.GothamBold
+pageButton.TextSize = 14
+
+-- Open/Close GUI Button
+local toggleButton = Instance.new("TextButton", gui)
+toggleButton.Size = UDim2.new(0, 100, 0, 40)
+toggleButton.Position = UDim2.new(0, 10, 0, 10)
+toggleButton.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+toggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleButton.Text = "Open/Close"
+toggleButton.Font = Enum.Font.GothamBold
+toggleButton.TextSize = 18
+
+-- Variables
+local autoTag = false
+local speedHack = false
+local jumpHack = false
+local playerEsp = false
+local coinEsp = false
+local noClip = false
+local infiniteJump = false
+local antiRagdoll = false
+local flying = false
+local onPage1 = true
+
+-- Create Button Function
+local function createPageButton(parent, name, position, color)
+    local button = Instance.new("TextButton", parent)
+    button.Size = UDim2.new(0, 200, 0, 40)
+    button.Position = UDim2.new(0, 25, 0, position)
+    button.BackgroundColor3 = color
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.Font = Enum.Font.GothamBold
+    button.TextSize = 20
+    button.Text = name .. ": OFF"
+    return button
+end
+
+-- Page 1 Buttons
+local autoTagButton = createPageButton(page1, "Auto-Tag", 10, Color3.fromRGB(255, 100, 100))
+
+-- Page 2 Buttons
+local speedHackButton = createPageButton(page2, "Speed Hack", 10, Color3.fromRGB(100, 100, 255))
+local jumpHackButton = createPageButton(page2, "Jump Hack", 60, Color3.fromRGB(255, 255, 100))
+local playerEspButton = createPageButton(page2, "Player ESP", 110, Color3.fromRGB(255, 100, 255))
+local coinEspButton = createPageButton(page2, "Coin ESP", 160, Color3.fromRGB(100, 255, 255))
+local noClipButton = createPageButton(page2, "NoClip", 210, Color3.fromRGB(200, 100, 255))
+local infiniteJumpButton = createPageButton(page2, "Infinite Jump", 260, Color3.fromRGB(255, 150, 100))
+local antiRagdollButton = createPageButton(page2, "Anti-Ragdoll", 310, Color3.fromRGB(150, 255, 150))
+local flyButton = createPageButton(page2, "Fly Mode", 360, Color3.fromRGB(150, 150, 255))
+
+-- Button Connections
+autoTagButton.MouseButton1Click:Connect(function()
+    autoTag = not autoTag
+    autoTagButton.Text = "Auto-Tag: " .. (autoTag and "ON" or "OFF")
+end)
+
+speedHackButton.MouseButton1Click:Connect(function()
+    speedHack = not speedHack
+    humanoid.WalkSpeed = speedHack and 60 or 16
+    speedHackButton.Text = "Speed Hack: " .. (speedHack and "ON" or "OFF")
+end)
+
+jumpHackButton.MouseButton1Click:Connect(function()
+    jumpHack = not jumpHack
+    humanoid.JumpPower = jumpHack and 120 or 50
+    jumpHackButton.Text = "Jump Hack: " .. (jumpHack and "ON" or "OFF")
+end)
+
+playerEspButton.MouseButton1Click:Connect(function()
+    playerEsp = not playerEsp
+    playerEspButton.Text = "Player ESP: " .. (playerEsp and "ON" or "OFF")
+end)
+
+coinEspButton.MouseButton1Click:Connect(function()
+    coinEsp = not coinEsp
+    coinEspButton.Text = "Coin ESP: " .. (coinEsp and "ON" or "OFF")
+end)
+
+noClipButton.MouseButton1Click:Connect(function()
+    noClip = not noClip
+    noClipButton.Text = "NoClip: " .. (noClip and "ON" or "OFF")
+end)
+
+infiniteJumpButton.MouseButton1Click:Connect(function()
+    infiniteJump = not infiniteJump
+    infiniteJumpButton.Text = "Infinite Jump: " .. (infiniteJump and "ON" or "OFF")
+end)
+
+antiRagdollButton.MouseButton1Click:Connect(function()
+    antiRagdoll = not antiRagdoll
+    antiRagdollButton.Text = "Anti-Ragdoll: " .. (antiRagdoll and "ON" or "OFF")
+end)
+
+flyButton.MouseButton1Click:Connect(function()
+    flying = not flying
+    flyButton.Text = "Fly Mode: " .. (flying and "ON" or "OFF")
+end)
+
+-- Page Switch Logic
+pageButton.MouseButton1Click:Connect(function()
+    onPage1 = not onPage1
+    page1.Visible = onPage1
+    page2.Visible = not onPage1
+    pageButton.Text = onPage1 and "Page 2" or "Page 1"
+end)
+
+-- Open/Close Frame
+toggleButton.MouseButton1Click:Connect(function()
+    frame.Visible = not frame.Visible
+end)
+
+-- ESP Functions
+local function createHighlight(target, color)
+    local highlight = Instance.new("Highlight")
+    highlight.FillColor = color
+    highlight.FillTransparency = 0.5
+    highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+    highlight.Parent = target
+    return highlight
+end
+
+-- Anti-AFK
+task.spawn(function()
+    while true do
+        task.wait(60)
+        game:GetService("VirtualUser"):CaptureController()
+        game:GetService("VirtualUser"):ClickButton2(Vector2.new())
+    end
+end)
+
+-- Infinite Jump
+userInputService.JumpRequest:Connect(function()
+    if infiniteJump then
+        humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+    end
+end)
+
+-- Main Loop
+runService.RenderStepped:Connect(function()
+    -- Auto-Tag
+    if autoTag then
+        for _, plr in pairs(game.Players:GetPlayers()) do
+            if plr ~= player and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+                local dist = (humanoidRootPart.Position - plr.Character.HumanoidRootPart.Position).magnitude
+                if dist < 10 then
+                    humanoidRootPart.CFrame = plr.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -2)
+                end
+            end
+        end
+    end
+
+    -- Player ESP
+    if playerEsp then
+        for _, plr in pairs(game.Players:GetPlayers()) do
+            if plr ~= player and plr.Character and not plr.Character:FindFirstChild("PlayerESP") then
+                local esp = createHighlight(plr.Character, Color3.fromRGB(255, 0, 0))
+                esp.Name = "PlayerESP"
+            end
+        end
+    else
+        for _, plr in pairs(game.Players:GetPlayers()) do
+            if plr.Character and plr.Character:FindFirstChild("PlayerESP") then
+                plr.Character.PlayerESP:Destroy()
+            end
+        end
+    end
+
+    -- Coin ESP
+    if coinEsp then
+        for _, coin in pairs(workspace:GetDescendants()) do
+            if coin:IsA("BasePart") and coin.Name:lower():find("coin") and not coin:FindFirstChild("CoinESP") then
+                local esp = createHighlight(coin, Color3.fromRGB(0, 255, 0))
+                esp.Name = "CoinESP"
+            end
+        end
+    else
+        for _, coin in pairs(workspace:GetDescendants()) do
+            if coin:IsA("BasePart") and coin:FindFirstChild("CoinESP") then
+                coin.CoinESP:Destroy()
+            end
+        end
+    end
+
+    -- NoClip
+    if noClip then
+        for _, part in pairs(character:GetDescendants()) do
+            if part:IsA("BasePart") and part.CanCollide then
+                part.CanCollide = false
+            end
+        end
+    end
+
+    -- Fly Mode
+    if flying then
+        humanoidRootPart.Velocity = Vector3.new(0, 50, 0)
+    end
+end)
